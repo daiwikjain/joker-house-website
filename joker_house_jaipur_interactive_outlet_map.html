@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joker House Jaipur — Interactive Outlet Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FFFDF5;
+      color: #0D0C0B;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .jh-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 0;
+      background: #0D0C0B;
+      color: #F5B700;
+      border: 3px solid #F5B700;
+      transform: rotate(-45deg);
+      box-shadow: 0 6px 14px rgba(13, 12, 11, 0.35);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .jh-pin span {
+      transform: rotate(45deg);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      border: 1px solid #E5DEC9;
+      box-shadow: 0 12px 24px rgba(13, 12, 11, 0.16);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-[#0D0C0B] text-[#FFFDF5] border-b-4 border-[#F5B700] px-4 sm:px-6 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-xl sm:text-2xl font-extrabold text-[#F5B700] tracking-tight">JOKER HOUSE</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5B700] text-[#0D0C0B]">Jaipur Map</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-300 mt-1">Interactive map of all 4 Jaipur outlets — click any marker or card for directions, ratings &amp; hours.</p>
+      </div>
+      <button id="fit-all-btn" type="button"
+        class="self-start sm:self-auto px-4 py-2 rounded-full bg-[#F5B700] hover:bg-[#D99E00] text-[#0D0C0B] font-extrabold text-xs sm:text-sm transition-colors">
+        Show All 4 Outlets
+      </button>
+    </div>
+  </header>
+
+  <!-- Map + Sidebar -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-5 items-start">
+    <!-- Outlet List -->
+    <aside id="outlet-list" class="lg:col-span-4 space-y-3 order-2 lg:order-1"></aside>
+
+    <!-- Map Container -->
+    <section class="lg:col-span-8 order-1 lg:order-2">
+      <div class="rounded-2xl overflow-hidden border-2 border-[#0D0C0B]/15 shadow-lg bg-stone-100">
+        <div id="map" style="height: 540px; width: 100%;"></div>
+      </div>
+      <p class="text-[11px] text-stone-500 mt-2">
+        Map tiles: Esri / ArcGIS World Street Map. Coordinates anchored to Vijay Path (Mansarovar), Chitrakoot Stadium (Vaishali Nagar), Paramhans Marg (KV-5), and World Trade Park (Malviya Nagar).
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const OUTLETS = [
+      {
+        id: 1,
+        name: 'Mansarovar — Vijay Path (Flagship)',
+        coords: [26.8512, 75.7810],
+        rating: '4.0★ (560 Google)',
+        hours: '10:00 AM – 11:00 PM',
+        phone: '+91 90572 03903',
+        address: 'Shop No. 38, Cafe Nagri, Sector 111 Shopping Centre, Vijay Path, Mansarovar, Jaipur 302020',
+        mapsUrl: 'https://maps.google.com/maps?cid=9631675926245342929',
+        orderUrl: 'https://www.zomato.com/jaipur/joker-house-mansarovar',
+        orderLabel: 'Zomato'
+      },
+      {
+        id: 2,
+        name: 'Chitrakoot — Vaishali Nagar',
+        coords: [26.9014, 75.7400],
+        rating: '3.9★ (189 Google)',
+        hours: '10:00 AM – 11:00 PM',
+        phone: '+91 83023 21704',
+        address: '10/102, Akruti Apartments, Krishna Kunj, near Chitrakoot Stadium (10/58 near Periwal School), Jaipur 302021',
+        mapsUrl: 'https://maps.google.com/maps?cid=11683174437292726586',
+        orderUrl: 'https://www.swiggy.com/city/jaipur/joker-house-near-jai-shrinpariwal-school-chitrakoot-vaishali-nagar-rest752907',
+        orderLabel: 'Swiggy'
+      },
+      {
+        id: 3,
+        name: 'Mansarovar KV-5 — Paramhans Marg',
+        coords: [26.8608, 75.7636],
+        rating: '4.0★ (66 Google)',
+        hours: '10:00 AM – 12:00 AM',
+        phone: '+91 99822 95222',
+        address: '72/293-294, Paramhans Marg, Mansarovar Sector 7, Agarwal Farm, Jaipur 302020',
+        mapsUrl: 'https://maps.google.com/maps?cid=4253932010298842967',
+        orderUrl: 'https://www.swiggy.com/restaurants/jaipur/mansarovar/joker-house-1319070/dineout',
+        orderLabel: 'Swiggy Dineout'
+      },
+      {
+        id: 4,
+        name: 'Malviya Nagar — Kalyan Colony',
+        coords: [26.8534, 75.8051],
+        rating: '3.6★ (39 Google)',
+        hours: '10:00 AM – 11:00 PM',
+        phone: '+91 99822 95222',
+        address: '17, D-Block, Kalyan Colony (opposite WTP), Malviya Nagar, Jaipur 302017',
+        mapsUrl: 'https://maps.google.com/maps?cid=6527377909141928008',
+        orderUrl: 'https://www.swiggy.com/city/jaipur/joker-house-kalyan-colony-malviya-nagar-rest859950',
+        orderLabel: 'Swiggy'
+      }
+    ];
+
+    const map = L.map('map', { zoomControl: true }).setView([26.866, 75.772], 12);
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    }).addTo(map);
+
+    const markers = {};
+    const group = L.featureGroup();
+
+    OUTLETS.forEach((outlet) => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="jh-pin"><span>${outlet.id}</span></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -32]
+      });
+
+      const popupHtml = `
+        <div style="min-width: 220px; font-family: Inter, sans-serif;">
+          <div style="font-weight: 800; font-size: 13px; color: #0D0C0B; margin-bottom: 3px;">${outlet.id}. ${outlet.name}</div>
+          <div style="font-size: 11px; font-weight: 700; color: #D62828; margin-bottom: 6px;">${outlet.rating} &bull; ${outlet.hours}</div>
+          <div style="font-size: 11px; color: #4B5563; line-height: 1.4; margin-bottom: 8px;">${outlet.address}</div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <a href="${outlet.mapsUrl}" target="_blank" rel="noopener noreferrer"
+               style="background:#0D0C0B; color:#F5B700; text-decoration:none; font-size:11px; font-weight:700; padding:4px 10px; border-radius:99px;">Google Maps</a>
+            <a href="${outlet.orderUrl}" target="_blank" rel="noopener noreferrer"
+               style="background:#F5B700; color:#0D0C0B; text-decoration:none; font-size:11px; font-weight:700; padding:4px 10px; border-radius:99px;">${outlet.orderLabel}</a>
+          </div>
+        </div>
+      `;
+
+      const marker = L.marker(outlet.coords, { icon }).bindPopup(popupHtml);
+      marker.addTo(group);
+      markers[outlet.id] = marker;
+    });
+
+    group.addTo(map);
+    map.fitBounds(group.getBounds().pad(0.18));
+
+    const listEl = document.getElementById('outlet-list');
+    listEl.innerHTML = OUTLETS.map((o) => `
+      <div data-outlet-id="${o.id}"
+           class="outlet-item cursor-pointer bg-white rounded-2xl p-4 border border-[#E5DEC9] hover:border-[#0D0C0B] transition-all shadow-xs">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#0D0C0B] text-[#F5B700] text-xs font-extrabold inline-flex items-center justify-center shrink-0">${o.id}</span>
+            <h2 class="font-display text-sm font-extrabold text-[#0D0C0B]">${o.name}</h2>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FAF3DC] text-[#0D0C0B] shrink-0">${o.rating.split(' ')[0]}</span>
+        </div>
+        <p class="text-xs text-[#4B5563] mt-2 leading-relaxed">${o.address}</p>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-[#0D0C0B]">
+          <span>${o.hours}</span>
+          <a href="${o.mapsUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#D62828] hover:text-[#0D0C0B]">Open Maps</a>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.outlet-item').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const id = Number(card.getAttribute('data-outlet-id'));
+        const outlet = OUTLETS.find((o) => o.id === id);
+        if (!outlet) return;
+        map.setView(outlet.coords, 15, { animate: true });
+        markers[id].openPopup();
+        document.querySelectorAll('.outlet-item').forEach((c) => c.classList.remove('ring-2', 'ring-[#F5B700]'));
+        card.classList.add('ring-2', 'ring-[#F5B700]');
+      });
+    });
+
+    document.getElementById('fit-all-btn').addEventListener('click', () => {
+      map.fitBounds(group.getBounds().pad(0.18), { animate: true });
+      map.closePopup();
+      document.querySelectorAll('.outlet-item').forEach((c) => c.classList.remove('ring-2', 'ring-[#F5B700]'));
+    });
+  </script>
+</body>
+</html>

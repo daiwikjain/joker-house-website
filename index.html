@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Joker House | Burgers, momos, pizza and Chinese in Mansarovar, Jaipur</title>
+<meta name="description" content="The Joker House, Jaipur: four vegetarian fast-food and café outlets. Burgers, momos, pizza, Maggie, Chinese, noodles, wraps, pasta and dessert. Open 10 AM to 11 PM.">
+<meta name="theme-color" content="#12100f">
+<meta property="og:title" content="The Joker House | Burgers, momos, pizza and Chinese in Mansarovar, Jaipur">
+<meta property="og:description" content="The Joker House, Jaipur: four vegetarian fast-food and café outlets. Burgers, momos, pizza, Maggie, Chinese, noodles, wraps, pasta and dessert. Open 10 AM to 11 PM.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-spade" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c3.200 4.300 8.500 7.200 8.500 11.700a4.700 4.700 0 0 1-7.500 3.700c.3 2 1 3.600 2.300 5.600H8.700c1.300-2 2-3.600 2.300-5.600A4.700 4.700 0 0 1 3.500 13.200C3.500 8.700 8.800 5.800 12 1.500z"/></symbol>
+<symbol id="s-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22S2.500 16 2.500 9.300A5.300 5.300 0 0 1 12 6.200a5.300 5.300 0 0 1 9.500 3.100C21.500 16 12 22 12 22z"/></symbol>
+<symbol id="s-diamond" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500 20.500 12 12 22.500 3.500 12z"/></symbol>
+<symbol id="s-club" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500a4.500 4.500 0 0 0-3.800 6.900 4.800 4.800 0 1 0 3 8.600c-.2 2-.9 3.500-2.200 5.500h6c-1.300-2-2-3.500-2.200-5.500a4.800 4.800 0 1 0 3-8.600A4.500 4.500 0 0 0 12 1.500z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <nav class="nav" aria-label="Primary"><a href="pages/story.html">Our Story</a><a href="pages/menu.html">Menu</a><a href="pages/locations.html">Find Us</a></nav>
+    <a class="seal" href="index.html" aria-label="The Joker House, home"><img src="assets/img/logo.png" width="300" height="300" alt="The Joker House logo"></a>
+    <nav class="nav nav--r" aria-label="Secondary"><a href="pages/franchise.html">Franchise</a><a href="pages/contact.html">Contact</a><a class="btn btn--red" href="index.html#order">Order</a></nav>
+    <button class="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="drawer" id="drawer"><a href="index.html">Home</a><a href="pages/menu.html">Menu</a><a href="pages/story.html">Our Story</a><a href="pages/locations.html">Find Us</a><a href="pages/franchise.html">Franchise</a><a href="pages/contact.html">Contact</a><a href="index.html#order">Order</a>
+  <div class="drawer__meta"><span class="open-badge" data-close="1380"></span><br><br><a href="tel:+919057203903">+91 90572 03903</a><br>Shop 38, Mahadev Pan Bhandar, Vijay Path, Mansarovar, Jaipur</div>
+</div>
+<main id="main">
+
+<h1 class="sr">The Joker House, Mansarovar, Jaipur</h1>
+<section class="hero" data-theme="dark" aria-roledescription="carousel" aria-label="Highlights">
+  <div class="slides"><div class="slide slide--red is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+  <div class="wrap slide__grid">
+    <div class="slide__text">
+      <p class="eyebrow">The Joker House</p>
+      <h2 class="d h1">Burgers, momos,<br>pizza and more.</h2>
+      <p class="lede">A vegetarian fast-food and café spot with four outlets across Jaipur.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn--bone" href="pages/menu.html">See the menu <svg><use href="#i-arrow"/></svg></a><a class="btn btn--ghost" href="https://www.zomato.com/jaipur/joker-house-mansarovar" target="_blank" rel="noopener">Zomato</a></div>
+    </div>
+    <div class="pcard pcard--photo"><img src="assets/img/storefront.jpg" alt="A The Joker House outlet at night with a lit sign" style="object-position:50% 40%" width="600" height="660"></div>
+  </div>
+</div><div class="slide slide--ink" role="group" aria-roledescription="slide" aria-label="2 of 4">
+  <div class="wrap slide__grid">
+    <div class="slide__text">
+      <p class="eyebrow">Dine in</p>
+      <h2 class="d h1">Sit down<br>with a coffee.</h2>
+      <p class="lede">Painted walls, café seating and a menu that runs from Maggie to pasta.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn--red" href="pages/locations.html">Find an outlet <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="pcard pcard--photo"><img src="assets/img/interior.jpg" alt="Café seating in front of painted coffee murals" style="object-position:50% 50%" width="600" height="660"></div>
+  </div>
+</div><div class="slide slide--bone" role="group" aria-roledescription="slide" aria-label="3 of 4">
+  <div class="wrap slide__grid">
+    <div class="slide__text">
+      <p class="eyebrow">Look for the face</p>
+      <h2 class="d h1">Look for<br>the Joker.</h2>
+      <p class="lede">A painted face on the wall, a lit sign over the counter. Hard to miss.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn--ink" href="pages/story.html">Our story <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="pcard pcard--photo"><img src="assets/img/wall.jpg" alt="Hand-painted Joker face and doodles on a wall" style="object-position:50% 50%" width="600" height="660"></div>
+  </div>
+</div><div class="slide slide--coal" role="group" aria-roledescription="slide" aria-label="4 of 4">
+  <div class="wrap slide__grid">
+    <div class="slide__text">
+      <p class="eyebrow">Outlets</p>
+      <h2 class="d h1">Four outlets.<br>One city.</h2>
+      <p class="lede">Mansarovar, Vaishali Nagar, Mansarovar KV-5 and Malviya Nagar. Open from 10 AM.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn--red" href="pages/locations.html">Find an outlet <svg><use href="#i-arrow"/></svg></a><a class="btn btn--ghost" href="tel:+919057203903">Call</a></div>
+    </div>
+    <div class="pcard pcard--photo pcard--logo"><img src="assets/img/logo.png" alt="The Joker House logo" style="object-position:50% 50%" width="600" height="660"></div>
+  </div>
+</div></div>
+  <div class="hero__ctrl"><div class="wrap">
+    <div class="dots" role="group" aria-label="Choose slide"><button aria-label="Slide 1" aria-current="true">1</button><button aria-label="Slide 2" aria-current="false">2</button><button aria-label="Slide 3" aria-current="false">3</button><button aria-label="Slide 4" aria-current="false">4</button></div>
+    <span class="sr hero__status" aria-live="polite"></span>
+    <div class="arrows"><button class="arrow arrow--prev" aria-label="Previous slide" style="transform:scaleX(-1)"><svg><use href="#i-arrow"/></svg></button><button class="arrow arrow--next" aria-label="Next slide"><svg><use href="#i-arrow"/></svg></button></div>
+  </div></div>
+</section>
+<div class="marquee"><div class="marquee__track"><div class="marquee__set" aria-hidden="true"><span>Aloo Tikki</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Bhootni Maggie</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Pizza Baked Momos</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Paneer 65</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg><span>Split Banana</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Veg Double Trouble</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Honey Chilli Potato</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Shikara Roll</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg><span>Pink Sauce Pasta</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Singapuri Noodles</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Brownie with Ice Cream</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Chinese Bhel</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg></div><div class="marquee__set" aria-hidden="true"><span>Aloo Tikki</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Bhootni Maggie</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Pizza Baked Momos</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Paneer 65</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg><span>Split Banana</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Veg Double Trouble</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Honey Chilli Potato</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Shikara Roll</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg><span>Pink Sauce Pasta</span><svg class="" aria-hidden="true"><use href="#s-spade"/></svg><span>Singapuri Noodles</span><svg class="" aria-hidden="true"><use href="#s-heart"/></svg><span>Brownie with Ice Cream</span><svg class="" aria-hidden="true"><use href="#s-diamond"/></svg><span>Chinese Bhel</span><svg class="" aria-hidden="true"><use href="#s-club"/></svg></div></div></div>
+
+<section class="sec sec--ink" id="counter"><div class="wrap split">
+  <figure class="shopfront rv"><img src="assets/img/storefront.jpg" width="601" height="661" alt="An outlet at night with the lit JOKER HOUSE sign above a counter with food photos" loading="lazy"></figure>
+  <div class="prose rv" data-d="1">
+    <p class="eyebrow" style="color:var(--brass)">What we do</p>
+    <h2 class="d h2" style="margin-bottom:1.4rem">More than a menu.</h2>
+    <p>Come for a burger, stay for the rest. The counter does Maggie five ways, momos steamed, fried or baked under cheese, oven pizza, noodles, pasta, wraps, and shakes and cold coffee that reviewers keep bringing up.</p>
+    <p>Tandoori momos and chaap are on the sign over the counter, next to Chinese, tandoor and South Indian. Not every outlet runs the full list, so ask when you order.</p>
+    <p>Sit down, take it with you, or get it delivered. It is all vegetarian.</p>
+    <a class="btn btn--red" href="pages/menu.html" style="margin-top:1.4rem">See the menu <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</div></section>
+
+<section class="sec sec--bone" id="gallery"><div class="wrap">
+  <div class="sec__head rv"><div><p class="eyebrow" style="color:var(--red)">Inside</p><h2 class="d h2">Come sit.</h2></div><p class="lede" style="margin:0">Bean bags, painted walls and a counter that stays busy till late.</p></div>
+  <div class="gal">
+    <figure class="gal__a rv"><img src="assets/img/lounge.jpg" width="805" height="718" alt="Bean bags and a low table in front of a Joker card mural" loading="lazy"><figcaption>The lounge</figcaption></figure>
+    <figure class="gal__b rv" data-d="1"><img src="assets/img/wall.jpg" width="428" height="757" alt="Hand-painted Joker face and doodles on a wall" loading="lazy"><figcaption>On the wall</figcaption></figure>
+    <figure class="gal__d rv"><img src="assets/img/interior.jpg" width="790" height="721" alt="Café seating in front of painted coffee murals" loading="lazy"><figcaption>Café seating</figcaption></figure>
+    <figure class="gal__e rv" data-d="1"><img src="assets/img/counter-night.jpg" width="500" height="794" alt="The counter at night under an @Jokerhouse sign" loading="lazy" style="object-position:50% 30%"><figcaption>The counter</figcaption></figure>
+    <figure class="gal__c rv" data-d="2"><img src="assets/img/sign.jpg" width="977" height="251" alt="The Joker House counter sign with the Joker face and Instagram handle" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="sec sec--coal" id="cards"><div class="wrap">
+  <div class="sec__head rv">
+    <div><p class="eyebrow" style="color:var(--brass)">The menu</p><h2 class="d h2">Pick a card.</h2></div>
+    <div class="arrows" style="display:flex;gap:.5rem"><button class="arrow" data-deck="prev" aria-label="Scroll cards left" style="transform:scaleX(-1)"><svg><use href="#i-arrow"/></svg></button><button class="arrow" data-deck="next" aria-label="Scroll cards right"><svg><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="deck" tabindex="0" aria-label="Menu categories"><a class="tile" href="pages/menu.html#burger">
+  <div class="tile__idx">A<svg class="" aria-hidden="true"><use href="#s-spade"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-spade"/></svg>
+  <h3>Burger</h3><p><span>9 items</span><span>See all</span></p></a><a class="tile tile--r" href="pages/menu.html#maggie">
+  <div class="tile__idx">2<svg class="" aria-hidden="true"><use href="#s-heart"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-heart"/></svg>
+  <h3>Maggie</h3><p><span>5 items</span><span>See all</span></p></a><a class="tile tile--r" href="pages/menu.html#pizza">
+  <div class="tile__idx">3<svg class="" aria-hidden="true"><use href="#s-diamond"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-diamond"/></svg>
+  <h3>Pizza</h3><p><span>15 items</span><span>See all</span></p></a><a class="tile" href="pages/menu.html#momos">
+  <div class="tile__idx">4<svg class="" aria-hidden="true"><use href="#s-club"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-club"/></svg>
+  <h3>Momos</h3><p><span>4 items</span><span>See all</span></p></a><a class="tile" href="pages/menu.html#chinese">
+  <div class="tile__idx">5<svg class="" aria-hidden="true"><use href="#s-spade"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-spade"/></svg>
+  <h3>Chinese</h3><p><span>19 items</span><span>See all</span></p></a><a class="tile tile--r" href="pages/menu.html#noodles">
+  <div class="tile__idx">6<svg class="" aria-hidden="true"><use href="#s-heart"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-heart"/></svg>
+  <h3>Noodles</h3><p><span>7 items</span><span>See all</span></p></a><a class="tile tile--r" href="pages/menu.html#wraps">
+  <div class="tile__idx">7<svg class="" aria-hidden="true"><use href="#s-diamond"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-diamond"/></svg>
+  <h3>Wraps</h3><p><span>7 items</span><span>See all</span></p></a><a class="tile" href="pages/menu.html#pasta">
+  <div class="tile__idx">8<svg class="" aria-hidden="true"><use href="#s-club"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-club"/></svg>
+  <h3>Pasta</h3><p><span>5 items</span><span>See all</span></p></a><a class="tile" href="pages/menu.html#dessert">
+  <div class="tile__idx">9<svg class="" aria-hidden="true"><use href="#s-spade"/></svg></div><svg class="tile__pip" aria-hidden="true"><use href="#s-spade"/></svg>
+  <h3>Dessert</h3><p><span>5 items</span><span>See all</span></p></a></div>
+</div></section>
+
+<section class="sec sec--red" id="order"><div class="wrap order">
+  <div class="rv">
+    <p class="eyebrow">Order</p>
+    <h2 class="d h2">Order in.<br>Or walk in.</h2>
+    <p class="lede" style="margin-top:1.4rem">Get it delivered on Zomato or Swiggy, or call the Mansarovar outlet and ask.</p>
+  </div>
+  <div class="order__btns rv" data-d="1">
+    <a class="ob" href="https://www.zomato.com/jaipur/joker-house-mansarovar" target="_blank" rel="noopener"><span><strong>Zomato</strong><small>Mansarovar</small></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="ob" href="https://www.swiggy.com/city/jaipur/joker-house-near-jai-shrinpariwal-school-chitrakoot-vaishali-nagar-rest752907" target="_blank" rel="noopener"><span><strong>Swiggy</strong><small>Vaishali Nagar and Chitrakoot</small></span><svg><use href="#i-arrow"/></svg></a>
+    <a class="ob" href="tel:+919057203903"><span><strong>Call +91 90572 03903</strong><small>Mansarovar</small></span><svg><use href="#i-call"/></svg></a>
+  </div>
+</div></section>
+
+<section class="sec sec--bone"><div class="wrap deal">
+  <div class="rv">
+    <p class="eyebrow" style="color:var(--red)">Can't decide</p>
+    <h2 class="d h2">Deal me a hand.</h2>
+    <p class="lede">Tell us how hungry you are. We pick a main, a side and something sweet.</p>
+    <div class="chips" role="group" aria-label="How hungry">
+      <button class="chip" data-budget="150" aria-pressed="false">A snack</button>
+      <button class="chip" data-budget="250" aria-pressed="true">A proper meal</button>
+      <button class="chip" data-budget="350" aria-pressed="false">A feast</button>
+    </div>
+    <button class="btn btn--ink" id="dealBtn" type="button">Deal again</button>
+  </div>
+  <div class="rv" data-d="1"><div class="hand" id="hand" aria-live="polite"></div></div>
+</div></section>
+
+<section class="sec sec--bone2" id="return"><div class="wrap comeback">
+  <div class="rv">
+    <h2 class="d h2">You'll be back.</h2>
+    <p class="lede" style="margin-top:1.4rem">There are 76 things on the menu. One visit won't get through them, and the second order is always easier than the first.</p>
+  </div>
+  <div class="rv" data-d="1" style="display:flex;gap:.8rem;flex-wrap:wrap">
+    <a class="btn btn--ink" href="pages/menu.html">Plan your next order <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn" href="pages/locations.html">Find an outlet</a>
+  </div>
+</div></section>
+
+<section class="sec sec--coal" id="faq"><div class="wrap faqgrid">
+  <div class="rv"><p class="eyebrow" style="color:var(--brass)">Questions</p><h2 class="d h2">Good to know.</h2></div>
+  <div>
+    <details class="qa rv"><summary>Is it all vegetarian?</summary><p>Yes, every dish at all four outlets.</p></details>
+    <details class="qa rv"><summary>When are you open?</summary><p>Every day from 10 AM to 11 PM. The KV-5 outlet stays open till midnight.</p></details>
+    <details class="qa rv"><summary>Can I get it delivered?</summary><p>Yes, on Zomato and Swiggy. Which outlet delivers to you depends on where you are.</p></details>
+    <details class="qa rv"><summary>Can I celebrate a birthday here?</summary><p>The Mansarovar outlet does birthday celebrations. Call ahead and tell them what you have in mind.</p></details>
+    <details class="qa rv"><summary>Where are the prices?</summary><p>On the menu page, dish by dish.</p></details>
+  </div>
+</div></section>
+
+<section class="sec sec--ink"><div class="wrap fr">
+  <div class="rv">
+    <p class="eyebrow" style="color:var(--red)">Franchise</p>
+    <h2 class="d h2">Want a Joker House of your own?</h2>
+    <p>Send us your city and a phone number and we will take it from there.</p>
+    <a class="btn btn--red" href="pages/franchise.html">Franchise enquiry <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="fr__art rv" data-d="1"><img src="assets/img/logo.png" width="300" height="300" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="sec sec--bone" id="find"><div class="wrap">
+  <div class="sec__head rv"><div><p class="eyebrow" style="color:var(--red)">Find us</p><h2 class="d h2">Four outlets.<br>One map.</h2></div><a class="btn btn--ink" href="pages/locations.html">Outlet details</a></div>
+  <div class="mapgrid"><div class="mlist" role="group" aria-label="Outlets"><button class="mitem" data-focus="mansarovar" type="button"><span class="mnum">1</span><span class="mtxt"><b>Mansarovar</b><small>Vijay Path · Flagship · 4.0 ★ Google</small></span></button><button class="mitem" data-focus="vaishali-nagar" type="button"><span class="mnum">2</span><span class="mtxt"><b>Vaishali Nagar</b><small>Chitrakoot · 3.9 ★ Google</small></span></button><button class="mitem" data-focus="kv5" type="button"><span class="mnum">3</span><span class="mtxt"><b>Mansarovar KV-5</b><small>Paramhans Marg · 4.0 ★ Google</small></span></button><button class="mitem" data-focus="malviya-nagar" type="button"><span class="mnum">4</span><span class="mtxt"><b>Malviya Nagar</b><small>Kalyan Colony, opposite WTP · 3.6 ★ Google</small></span></button><button class="btn btn--ink" id="fitAll" type="button">Show all four</button></div><div class="mapwrap"><div id="map" role="region" aria-label="Map of the four Joker House outlets"></div><p class="map__fail" id="mapFail" hidden>The map could not load. Use the Directions buttons instead.</p></div></div><p class="fine" style="color:var(--ink);margin-top:1rem">Pins are approximate. Use Directions for the exact spot.</p>
+</div></section>
+
+<section class="sec sec--coal follow"><div class="wrap rv">
+  <p class="eyebrow" style="justify-content:center;color:var(--brass)">Instagram</p>
+  <a href="https://www.instagram.com/_jokerhouse_/" target="_blank" rel="noopener"><span class="d">@_jokerhouse_</span></a>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img src="assets/img/logo.png" width="300" height="300" alt="The Joker House" style="background:var(--bone);border-radius:50%">
+        <p style="max-width:22rem;margin:0">Vegetarian burgers, Maggie, momos, pizza and Chinese. Four outlets in Jaipur.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="pages/menu.html">Menu</a></li><li><a href="pages/story.html">Our Story</a></li><li><a href="pages/locations.html">Find Us</a></li><li><a href="pages/franchise.html">Franchise</a></li><li><a href="pages/contact.html">Contact</a></li></ul></div>
+      <div><h4>Order &amp; follow</h4><ul>
+        <li><a href="https://www.zomato.com/jaipur/joker-house-mansarovar" target="_blank" rel="noopener">Zomato</a></li><li><a href="https://www.swiggy.com/city/jaipur/joker-house-near-jai-shrinpariwal-school-chitrakoot-vaishali-nagar-rest752907" target="_blank" rel="noopener">Swiggy</a></li><li><a href="https://www.justdial.com/Jaipur/Joker-House-Mansarovar/0141PX141-X141-220630235452-C1J6_BZDET/menu" target="_blank" rel="noopener">Justdial</a></li><li><a href="https://www.instagram.com/_jokerhouse_/" target="_blank" rel="noopener">Instagram @_jokerhouse_</a></li></ul></div>
+      <div><h4>Visit</h4><ul>
+        <li>Mansarovar · Vaishali Nagar · KV-5 · Malviya Nagar</li><li>Open daily, 10 AM to 11 PM</li><li><a href="tel:+919057203903">+91 90572 03903</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>© <span id="yr">2026</span> The Joker House</span><span>Concept website by Daiwik Jain, IIM Bangalore BBA DBE. Not the official site.</span></div>
+  </div>
+</footer>
+<script src="js/menu-data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
